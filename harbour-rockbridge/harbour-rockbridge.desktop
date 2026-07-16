@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-rockbridge
+Exec=harbour-rockbridge
+Name=RockBridge
+
+[X-Sailjail]
+# ApplicationName does not have to be identical to Name
+ApplicationName=RockBridge
+# Add the required permissions here
+Permissions=

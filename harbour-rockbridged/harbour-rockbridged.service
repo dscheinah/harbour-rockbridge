@@ -1,0 +1,11 @@
+[Unit]
+Description=RockBdrige daemon to create Android Intents
+Requires=dbus.socket
+After=droid-hal-init.service apkd.service appsupport@.service dbus.socket pre-user-session.target
+
+[Service]
+ExecStart=/usr/bin/harbour-rockbridged
+Restart=always
+
+[Install]
+WantedBy=user-session.target

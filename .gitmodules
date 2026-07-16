@@ -1,0 +1,3 @@
+[submodule "harbour-rockbridged/libwatchfish"]
+	path = harbour-rockbridged/libwatchfish
+	url = https://github.com/piggz/libwatchfish.git

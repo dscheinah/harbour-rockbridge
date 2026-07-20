@@ -28,7 +28,7 @@ void Daemon::notification(watchfish::Notification *notification)
     arguments << "nodomain.freeyourgadget.gadgetbridge";
 
     qDebug() << arguments;
-    QProcess().startDetached("appsupport-attach", arguments);
+    QProcess::startDetached("harbour-rockbridge-attach", arguments);
 }
 
 void Daemon::call()
@@ -47,5 +47,5 @@ void Daemon::call()
     arguments << "nodomain.freeyourgadget.gadgetbridge";
 
     qDebug() << arguments;
-    QProcess().startDetached("appsupport-attach", arguments);
+    QProcess::startDetached("harbour-rockbridge-attach", arguments);
 }

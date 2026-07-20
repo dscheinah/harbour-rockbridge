@@ -40,8 +40,9 @@ systemctl-user start harbour-rockbridged.service
 %files
 %defattr(-,root,root,-)
 %{_bindir}/%{name}
-%attr(4755,root,root) %{_bindir}/%{name}d
+%{_bindir}/%{name}d
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/*/apps/%{name}.png
 %{_userunitdir}/%{name}d.service
+%attr(4755,root,root) %{_bindir}/%{name}-attach

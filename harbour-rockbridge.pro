@@ -2,6 +2,7 @@ TEMPLATE = subdirs
 
 SUBDIRS += \
     harbour-rockbridge \
+    harbour-rockbridge-attach \
     harbour-rockbridged
 
 DISTFILES += \

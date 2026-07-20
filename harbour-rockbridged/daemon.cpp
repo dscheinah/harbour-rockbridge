@@ -9,6 +9,11 @@ Daemon::Daemon()
 
 void Daemon::notification(watchfish::Notification *notification)
 {
+    // Filters things like the generic "E-Mail" notification that is send in addition to the real mail.
+    if (notification->summary() == "" && notification->body() == "") {
+        return;
+    }
+
     QStringList arguments;
 
     arguments << "am" << "broadcast";
@@ -17,12 +22,13 @@ void Daemon::notification(watchfish::Notification *notification)
     arguments << "-e" << "sender" << notification->appName();
     arguments << "-e" << "subject" << notification->summary();
     arguments << "-e" << "body" << notification->body();
-    arguments << "-e" << "phoneNumber" << " ";
+    // There is no phoneNumber, but prevent Gadgetbridge to fill in a debug default.
+    arguments << "-e" << "phoneNumber" << "";
 
     arguments << "nodomain.freeyourgadget.gadgetbridge";
 
     qDebug() << arguments;
-    QProcess().startDetached("appsupport-attach", arguments);
+    QProcess::startDetached("harbour-rockbridge-attach", arguments);
 }
 
 void Daemon::call()
@@ -41,5 +47,5 @@ void Daemon::call()
     arguments << "nodomain.freeyourgadget.gadgetbridge";
 
     qDebug() << arguments;
-    QProcess().startDetached("appsupport-attach", arguments);
+    QProcess::startDetached("harbour-rockbridge-attach", arguments);
 }

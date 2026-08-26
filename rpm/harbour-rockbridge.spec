@@ -1,7 +1,7 @@
 Name:       harbour-rockbridge
 
 Summary:    RockBridge
-Version:    0.1
+Version:    0.2
 Release:    1
 License:    LICENSE
 Source0:    %{name}-%{version}.tar.bz2

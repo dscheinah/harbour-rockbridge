@@ -1,6 +1,20 @@
 #include "daemon.h"
 #include <QProcess>
 
+void sendIntentToAllSupportedPackages(QStringList arguments)
+{
+    qDebug() << arguments;
+
+    QStringList mainline = arguments;
+    QStringList banglejs = arguments;
+
+    mainline << "nodomain.freeyourgadget.gadgetbridge";
+    banglejs << "com.espruino.gadgetbridge.banglejs ";
+
+    QProcess::startDetached("harbour-rockbridge-attach", mainline);
+    QProcess::startDetached("harbour-rockbridge-attach", banglejs);
+}
+
 Daemon::Daemon()
 {
     connect(&notificationMonitor, &watchfish::NotificationMonitor::notification, this, &Daemon::notification);
@@ -25,10 +39,7 @@ void Daemon::notification(watchfish::Notification *notification)
     // There is no phoneNumber, but prevent Gadgetbridge to fill in a debug default.
     arguments << "-e" << "phoneNumber" << "";
 
-    arguments << "nodomain.freeyourgadget.gadgetbridge";
-
-    qDebug() << arguments;
-    QProcess::startDetached("harbour-rockbridge-attach", arguments);
+    sendIntentToAllSupportedPackages(arguments);
 }
 
 void Daemon::call()
@@ -44,8 +55,5 @@ void Daemon::call()
         arguments << "-a" << "nodomain.freeyourgadget.gadgetbridge.command.DEBUG_END_CALL";
     }
 
-    arguments << "nodomain.freeyourgadget.gadgetbridge";
-
-    qDebug() << arguments;
-    QProcess::startDetached("harbour-rockbridge-attach", arguments);
+    sendIntentToAllSupportedPackages(arguments);
 }

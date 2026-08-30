@@ -2,7 +2,7 @@ Name:       harbour-rockbridge
 
 Summary:    RockBridge
 Version:    0.2
-Release:    1
+Release:    2
 License:    LICENSE
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9

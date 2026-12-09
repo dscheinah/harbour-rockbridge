@@ -2,7 +2,7 @@ TEMPLATE = app
 CONFIG += console c++11
 CONFIG -= app_bundle
 
-QT += core dbus contacts
+QT += core dbus contacts network
 QT -= gui
 
 DBUS_INTERFACES += libwatchfish/org.nemomobile.voicecall.VoiceCall.xml libwatchfish/org.nemomobile.voicecall.VoiceCallManager.xml
@@ -14,6 +14,7 @@ PKGCONFIG += dbus-1
 
 SOURCES += \
         daemon.cpp \
+        socket.cpp \
         main.cpp \
         libwatchfish/notification.cpp \
         libwatchfish/notificationmonitor.cpp \
@@ -22,6 +23,7 @@ SOURCES += \
 
 HEADERS += \
         daemon.h \
+        socket.h \
         libwatchfish/notification.h \
         libwatchfish/notificationmonitor.h \
         libwatchfish/notificationmonitor_p.h \

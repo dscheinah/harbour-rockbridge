@@ -51,7 +51,11 @@ void Daemon::call()
     arguments << "am" << "broadcast";
 
     if (voiceCallController.ringing()) {
-        arguments << "-e" << "caller" << voiceCallController.findPersonByNumber(voiceCallController.callerId());
+        QString caller = voiceCallController.findPersonByNumber(voiceCallController.callerId());
+        if (caller.isEmpty()) {
+            caller = "n/a";
+        }
+        arguments << "-e" << "caller" << caller;
         sendIntentToAllSupportedPackages("DEBUG_INCOMING_CALL", arguments);
     } else {
         sendIntentToAllSupportedPackages("DEBUG_END_CALL", arguments);

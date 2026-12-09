@@ -1,5 +1,8 @@
 name: GitHub CI build
 
+env:
+  RELEASE: 5.2.0.15
+
 on:
   push:
     tags:
@@ -17,19 +20,19 @@ jobs:
     - name: Build armv7hl
       uses: coderus/github-sfos-build@master
       with:
-        release: latest
+        release: ${{ env.RELEASE }}
         arch: armv7hl
 
     - name: Build i486
       uses: coderus/github-sfos-build@master
       with:
-        release: latest
+        release: ${{ env.RELEASE }}
         arch: i486
 
     - name: Build aarch64
       uses: coderus/github-sfos-build@sfos5
       with:
-        release: latest
+        release: ${{ env.RELEASE }}
         arch: aarch64
 
     - name: Extract Version Name
